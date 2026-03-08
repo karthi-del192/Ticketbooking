@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelGo — Rewards & Referrals</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .points-hero { background: linear-gradient(135deg, rgba(0,229,197,0.12), rgba(184,255,87,0.08)); border: 1px solid rgba(0,229,197,0.25); border-radius: 20px; padding: 2.5rem; text-align: center; margin-bottom: 2rem; position: relative; overflow: hidden; }
+    .points-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(0,229,197,0.06), transparent 70%); }
+    .points-big { font-size: 4rem; font-weight: 900; font-family: var(--font-display); background: linear-gradient(135deg, #00e5c5, #b8ff57); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+    .tier-card { border-radius: 14px; padding: 1.5rem; text-align: center; border: 2px solid transparent; transition: all 0.3s; cursor: pointer; }
+    .tier-bronze { background: rgba(205,127,50,0.08); border-color: rgba(205,127,50,0.3); }
+    .tier-silver { background: rgba(192,192,192,0.08); border-color: rgba(192,192,192,0.3); }
+    .tier-gold { background: rgba(255,200,87,0.08); border-color: rgba(255,200,87,0.4); }
+    .tier-platinum { background: rgba(0,229,197,0.08); border-color: rgba(0,229,197,0.4); }
+    .tier-active { transform: scale(1.03); box-shadow: 0 0 20px rgba(255,200,87,0.2); }
+    .reward-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 1.25rem; display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; transition: all 0.2s; }
+    .reward-card:hover { border-color: rgba(0,229,197,0.3); background: rgba(0,229,197,0.04); }
+    .reward-icon { font-size: 2rem; min-width: 50px; text-align: center; }
+    .pts-badge { background: rgba(184,255,87,0.15); color: #b8ff57; border: 1px solid rgba(184,255,87,0.3); padding: 0.2rem 0.7rem; border-radius: 20px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
+    .referral-box { background: linear-gradient(135deg, rgba(184,255,87,0.06), rgba(0,229,197,0.06)); border: 1px solid rgba(184,255,87,0.2); border-radius: 16px; padding: 2rem; margin: 2rem 0; }
+    .ref-code { background: rgba(0,0,0,0.3); border: 2px dashed rgba(0,229,197,0.4); border-radius: 10px; padding: 1rem 2rem; font-size: 1.5rem; font-weight: 800; font-family: var(--font-display); color: #00e5c5; letter-spacing: 3px; text-align: center; margin: 1rem 0; cursor: pointer; transition: all 0.2s; }
+    .ref-code:hover { background: rgba(0,229,197,0.08); }
+    .progress-bar-wrap { background: rgba(255,255,255,0.06); border-radius: 20px; height: 10px; margin: 0.75rem 0; overflow: hidden; }
+    .progress-bar-fill { height: 100%; border-radius: 20px; background: linear-gradient(90deg, #00e5c5, #b8ff57); transition: width 1s ease; }
+    .history-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">✦ TravelGo</div>
+    <div class="nav-links">
+      <a href="/dashboard" class="btn btn-secondary">Dashboard</a>
+      <a href="/logout" class="btn btn-secondary">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <span class="tag">✦ Earn & Redeem</span>
+      <h1>Rewards & Referrals</h1>
+      <p>Earn points on every booking — redeem for free trips!</p>
+    </div>
+
+    <!-- Points Summary -->
+    <div class="points-hero">
+      <div style="font-size:0.8rem; color:#8899aa; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:0.5rem;">Your Total Points</div>
+      <div class="points-big">2,450</div>
+      <div style="color:#8899aa; margin:0.75rem 0; font-size:0.9rem;">≈ ₹2,450 travel credit</div>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1rem;">
+        <div style="background:rgba(0,229,197,0.1); border:1px solid rgba(0,229,197,0.2); border-radius:10px; padding:0.6rem 1.2rem; text-align:center;">
+          <div style="font-weight:700; color:#00e5c5;">5</div>
+          <div style="font-size:0.75rem; color:#8899aa;">Bookings</div>
+        </div>
+        <div style="background:rgba(184,255,87,0.1); border:1px solid rgba(184,255,87,0.2); border-radius:10px; padding:0.6rem 1.2rem; text-align:center;">
+          <div style="font-weight:700; color:#b8ff57;">3</div>
+          <div style="font-size:0.75rem; color:#8899aa;">Referrals</div>
+        </div>
+        <div style="background:rgba(255,200,87,0.1); border:1px solid rgba(255,200,87,0.2); border-radius:10px; padding:0.6rem 1.2rem; text-align:center;">
+          <div style="font-weight:700; color:#ffc857;">Gold</div>
+          <div style="font-size:0.75rem; color:#8899aa;">Tier</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tier Progress -->
+    <div class="info-box" style="margin-bottom:2rem;">
+      <h3 style="color:var(--teal); margin-bottom:1.5rem; font-family:var(--font-display);">🏆 Membership Tiers</h3>
+      <div style="display:grid; grid-template-columns: repeat(4,1fr); gap:1rem; margin-bottom:1.5rem;">
+        <div class="tier-card tier-bronze"><div style="font-size:2rem;">🥉</div><div style="color:#cd7f32; font-weight:700; margin:0.5rem 0;">Bronze</div><div style="color:#8899aa; font-size:0.78rem;">0–999 pts</div></div>
+        <div class="tier-card tier-silver"><div style="font-size:2rem;">🥈</div><div style="color:#c0c0c0; font-weight:700; margin:0.5rem 0;">Silver</div><div style="color:#8899aa; font-size:0.78rem;">1000–1999 pts</div></div>
+        <div class="tier-card tier-gold tier-active"><div style="font-size:2rem;">🥇</div><div style="color:#ffc857; font-weight:700; margin:0.5rem 0;">Gold ← You</div><div style="color:#8899aa; font-size:0.78rem;">2000–4999 pts</div></div>
+        <div class="tier-card tier-platinum"><div style="font-size:2rem;">💎</div><div style="color:#00e5c5; font-weight:700; margin:0.5rem 0;">Platinum</div><div style="color:#8899aa; font-size:0.78rem;">5000+ pts</div></div>
+      </div>
+      <div style="color:#8899aa; font-size:0.85rem; margin-bottom:0.4rem;">Progress to Platinum: 2,450 / 5,000 pts</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:49%"></div></div>
+      <div style="color:#b8ff57; font-size:0.82rem;">2,550 more points to reach Platinum! 🚀</div>
+    </div>
+
+    <!-- Rewards Catalog -->
+    <h2 class="section-title" style="margin-bottom:1.25rem;">🎁 Redeem Your Points</h2>
+    <div class="reward-card">
+      <div class="reward-icon">✈️</div>
+      <div style="flex:1;"><div style="color:#fff; font-weight:600;">₹500 Flight Discount</div><div style="color:#8899aa; font-size:0.82rem;">Valid on all domestic flights</div></div>
+      <span class="pts-badge">500 pts</span>
+      <button class="btn btn-primary" style="padding:0.35rem 0.9rem; font-size:0.8rem;" onclick="redeem('₹500 Flight Discount',500)">Redeem</button>
+    </div>
+    <div class="reward-card">
+      <div class="reward-icon">🏨</div>
+      <div style="flex:1;"><div style="color:#fff; font-weight:600;">Free Hotel Night</div><div style="color:#8899aa; font-size:0.82rem;">1 free night at partner hotels</div></div>
+      <span class="pts-badge">1000 pts</span>
+      <button class="btn btn-primary" style="padding:0.35rem 0.9rem; font-size:0.8rem;" onclick="redeem('Free Hotel Night',1000)">Redeem</button>
+    </div>
+    <div class="reward-card">
+      <div class="reward-icon">🌍</div>
+      <div style="flex:1;"><div style="color:#fff; font-weight:600;">₹2000 International Booking</div><div style="color:#8899aa; font-size:0.82rem;">Use on any international trip</div></div>
+      <span class="pts-badge">2000 pts</span>
+      <button class="btn btn-primary" style="padding:0.35rem 0.9rem; font-size:0.8rem;" onclick="redeem('₹2000 International Booking',2000)">Redeem</button>
+    </div>
+    <div class="reward-card">
+      <div class="reward-icon">🎫</div>
+      <div style="flex:1;"><div style="color:#fff; font-weight:600;">Airport Lounge Access</div><div style="color:#8899aa; font-size:0.82rem;">1 visit to any premium lounge</div></div>
+      <span class="pts-badge">800 pts</span>
+      <button class="btn btn-primary" style="padding:0.35rem 0.9rem; font-size:0.8rem;" onclick="redeem('Airport Lounge Access',800)">Redeem</button>
+    </div>
+    <div id="redeemMsg" style="display:none; background:rgba(184,255,87,0.1); border:1px solid rgba(184,255,87,0.3); border-radius:10px; padding:1rem; text-align:center; margin:1rem 0; color:#b8ff57; font-weight:600;"></div>
+
+    <!-- Referral Section -->
+    <div class="referral-box">
+      <h3 style="color:#b8ff57; font-family:var(--font-display); margin-bottom:0.5rem;">👥 Refer Friends — Earn 500 Points Each!</h3>
+      <p style="color:#8899aa; font-size:0.9rem; margin-bottom:1rem;">Share your code. When your friend books, you both earn 500 bonus points!</p>
+      <div style="color:#8899aa; font-size:0.82rem; margin-bottom:0.25rem;">Your Referral Code (click to copy)</div>
+      <div class="ref-code" onclick="copyCode()">TRVL-2450</div>
+      <div id="copyMsg" style="display:none; color:#b8ff57; font-size:0.85rem; text-align:center; margin-bottom:1rem;">✅ Copied to clipboard!</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.25rem 0;">
+        <div style="background:rgba(0,0,0,0.2); border-radius:10px; padding:1rem; text-align:center;">
+          <div style="font-size:1.75rem; font-weight:800; color:#b8ff57;">3</div>
+          <div style="color:#8899aa; font-size:0.8rem;">Friends Referred</div>
+        </div>
+        <div style="background:rgba(0,0,0,0.2); border-radius:10px; padding:1rem; text-align:center;">
+          <div style="font-size:1.75rem; font-weight:800; color:#00e5c5;">1,500</div>
+          <div style="color:#8899aa; font-size:0.8rem;">Points Earned from Referrals</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+        <button class="btn btn-lime" style="flex:1;" onclick="shareWhatsApp()">📱 Share on WhatsApp</button>
+        <button class="btn btn-secondary" style="flex:1;" onclick="shareEmail()">📧 Share via Email</button>
+      </div>
+    </div>
+
+    <!-- Points History -->
+    <div class="info-box" style="margin:2rem 0;">
+      <h3 style="color:var(--teal); margin-bottom:1.25rem; font-family:var(--font-display);">📜 Points History</h3>
+      <div class="history-item">
+        <div><div style="color:#fff; font-size:0.9rem;">✈️ Booking: Dindigul → Rameshwaram</div><div style="color:#8899aa; font-size:0.78rem;">Mar 7, 2026</div></div>
+        <div style="color:#b8ff57; font-weight:700;">+200 pts</div>
+      </div>
+      <div class="history-item">
+        <div><div style="color:#fff; font-size:0.9rem;">👥 Referral Bonus — Priya signed up</div><div style="color:#8899aa; font-size:0.78rem;">Mar 5, 2026</div></div>
+        <div style="color:#b8ff57; font-weight:700;">+500 pts</div>
+      </div>
+      <div class="history-item">
+        <div><div style="color:#fff; font-size:0.9rem;">⭐ Review Submitted</div><div style="color:#8899aa; font-size:0.78rem;">Mar 4, 2026</div></div>
+        <div style="color:#b8ff57; font-weight:700;">+50 pts</div>
+      </div>
+      <div class="history-item">
+        <div><div style="color:#fff; font-size:0.9rem;">🎁 Redeemed — ₹500 Flight Discount</div><div style="color:#8899aa; font-size:0.78rem;">Feb 20, 2026</div></div>
+        <div style="color:#ff5f6d; font-weight:700;">-500 pts</div>
+      </div>
+      <div class="history-item" style="border:none;">
+        <div><div style="color:#fff; font-size:0.9rem;">👥 Referral Bonus — Kumar signed up</div><div style="color:#8899aa; font-size:0.78rem;">Feb 15, 2026</div></div>
+        <div style="color:#b8ff57; font-weight:700;">+500 pts</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+    </div>
+  </div>
+
+  <script>
+    function redeem(item, pts) {
+      const msg = document.getElementById('redeemMsg');
+      msg.style.display = 'block';
+      msg.innerHTML = '🎉 Successfully redeemed <strong>' + item + '</strong> for <strong>' + pts + ' points</strong>! Check your email for the coupon code.';
+      setTimeout(() => { msg.style.display = 'none'; }, 5000);
+    }
+    function copyCode() {
+      navigator.clipboard.writeText('TRVL-2450').catch(() => {});
+      const msg = document.getElementById('copyMsg');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 3000);
+    }
+    function shareWhatsApp() {
+      window.open('https://wa.me/?text=Join TravelGo and get ₹500 off your first booking! Use my referral code: TRVL-2450 at http://127.0.0.1:5000/register');
+    }
+    function shareEmail() {
+      window.location.href = 'mailto:?subject=Join TravelGo — Get ₹500 Off!&body=Hey! Join TravelGo using my referral code TRVL-2450 and get ₹500 off your first booking. Sign up at http://127.0.0.1:5000/register';
+    }
+  </script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

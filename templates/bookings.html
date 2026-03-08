@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelGo — My Bookings</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="navbar-brand">✦ TravelGo</div>
+    <div class="nav-links">
+      <a href="/dashboard" class="btn btn-secondary">Dashboard</a>
+      <a href="/search" class="btn btn-secondary">Search</a>
+      <a href="/logout" class="btn btn-secondary">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <span class="tag">✦ Your Trips</span>
+      <h1>My Bookings</h1>
+      <p>Track and manage all your upcoming adventures</p>
+    </div>
+
+    {% if bookings %}
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>🛫 From</th>
+            <th>🛬 To</th>
+            <th>📅 Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for booking in bookings %}
+          <tr>
+            <td>{{ booking.source }}</td>
+            <td>{{ booking.destination }}</td>
+            <td>{{ booking.date }}</td>
+            <td><span class="badge badge-success">Confirmed</span></td>
+            <td><button onclick="showDetails(this)" 
+              data-id="{{ booking.booking_id }}"
+              data-from="{{ booking.source }}"
+              data-to="{{ booking.destination }}"
+              data-date="{{ booking.date }}"
+              data-travelers="{{ booking.travelers or 1 }}"
+              data-transport="{{ booking.transport or 'Flight' }}"
+              data-budget="{{ booking.budget or 'N/A' }}"
+              class="btn btn-secondary" style="padding: 0.35rem 0.9rem; font-size: 0.8rem;">Details</button></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% else %}
+    <div class="info-box" style="text-align: center; padding: 3.5rem 2rem; margin: 2rem 0;">
+      <div style="font-size: 3.5rem; margin-bottom: 1rem;">🗺️</div>
+      <h2 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.75rem;">No Bookings Yet</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1.75rem;">Your next adventure awaits. Start planning now!</p>
+      <a href="/search" class="btn btn-primary">Search Destinations</a>
+    </div>
+    {% endif %}
+
+    <div class="divider"></div>
+
+    <div class="features">
+      <div class="feature-card">
+        <span class="feature-icon">🎫</span>
+        <h3>Digital Tickets</h3>
+        <p>E-tickets delivered instantly to your inbox</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏨</span>
+        <h3>Hotel Deals</h3>
+        <p>Book accommodation with exclusive member rates</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🚗</span>
+        <h3>Car Rentals</h3>
+        <p>Find the best rental options at every destination</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📞</span>
+        <h3>24/7 Support</h3>
+        <p>Our team is always here when you need help</p>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <a href="/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+  <!-- Booking Details Modal -->
+  <div id="detailModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:1000; align-items:center; justify-content:center;">
+    <div style="background:#0d1f2d; border:1px solid rgba(0,229,197,0.3); border-radius:16px; padding:2rem; max-width:480px; width:90%; position:relative;">
+      <button onclick="closeModal()" style="position:absolute; top:1rem; right:1rem; background:none; border:none; color:#00e5c5; font-size:1.5rem; cursor:pointer;">✕</button>
+      <h2 style="color:#00e5c5; font-family:'Syne',sans-serif; margin-bottom:1.5rem;">✈️ Booking Details</h2>
+      <div id="modalContent" style="display:grid; gap:1rem;"></div>
+      <div style="margin-top:1.5rem; text-align:center;">
+        <span style="background:rgba(184,255,87,0.15); color:#b8ff57; padding:0.4rem 1.2rem; border-radius:20px; font-weight:700;">✅ CONFIRMED</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showDetails(btn) {
+      const id = btn.dataset.id;
+      const from = btn.dataset.from;
+      const to = btn.dataset.to;
+      const date = btn.dataset.date;
+      const travelers = btn.dataset.travelers;
+      const transport = btn.dataset.transport;
+      const budget = btn.dataset.budget;
+      document.getElementById('modalContent').innerHTML = `
+        <div style="display:flex; justify-content:space-between; padding:0.75rem; background:rgba(0,229,197,0.05); border-radius:8px;">
+          <span style="color:#8899aa;">Booking ID</span><span style="color:#fff; font-weight:600;">#${id.slice(-6).toUpperCase()}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:0.75rem; background:rgba(0,229,197,0.05); border-radius:8px;">
+          <span style="color:#8899aa;">From</span><span style="color:#00e5c5; font-weight:600;">${from}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:0.75rem; background:rgba(0,229,197,0.05); border-radius:8px;">
+          <span style="color:#8899aa;">To</span><span style="color:#00e5c5; font-weight:600;">${to}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:0.75rem; background:rgba(0,229,197,0.05); border-radius:8px;">
+          <span style="color:#8899aa;">Date</span><span style="color:#fff;">${date}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:0.75rem; background:rgba(0,229,197,0.05); border-radius:8px;">
+          <span style="color:#8899aa;">Travelers</span><span style="color:#fff;">${travelers}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:0.75rem; background:rgba(0,229,197,0.05); border-radius:8px;">
+          <span style="color:#8899aa;">Transport</span><span style="color:#fff;">${transport}</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; padding:0.75rem; background:rgba(0,229,197,0.05); border-radius:8px;">
+          <span style="color:#8899aa;">Budget</span><span style="color:#b8ff57;">${budget}</span>
+        </div>
+      `;
+      const modal = document.getElementById('detailModal');
+      modal.style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('detailModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

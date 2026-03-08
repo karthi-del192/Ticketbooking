@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelGo — Visa Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    .visa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+    .visa-card { background: rgba(0,229,197,0.05); border: 1px solid rgba(0,229,197,0.2); border-radius: 14px; padding: 1.5rem; transition: all 0.3s; }
+    .visa-card:hover { border-color: rgba(0,229,197,0.5); transform: translateY(-3px); }
+    .visa-status { display: inline-block; padding: 0.3rem 1rem; border-radius: 20px; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
+    .status-free { background: rgba(184,255,87,0.15); color: #b8ff57; border: 1px solid rgba(184,255,87,0.3); }
+    .status-visa { background: rgba(255,200,87,0.15); color: #ffc857; border: 1px solid rgba(255,200,87,0.3); }
+    .status-restricted { background: rgba(255,95,109,0.15); color: #ff5f6d; border: 1px solid rgba(255,95,109,0.3); }
+    .status-eta { background: rgba(0,229,197,0.15); color: #00e5c5; border: 1px solid rgba(0,229,197,0.3); }
+    .country-flag { font-size: 2.5rem; margin-bottom: 0.75rem; }
+    .info-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.85rem; }
+    .info-row:last-child { border-bottom: none; }
+    .info-label { color: #8899aa; }
+    .info-val { color: #fff; font-weight: 600; }
+    .search-box { background: rgba(0,229,197,0.05); border: 1px solid rgba(0,229,197,0.2); border-radius: 14px; padding: 1.5rem; margin-bottom: 2rem; }
+    .passport-select { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .result-badge { text-align: center; padding: 2rem; border-radius: 14px; margin: 1rem 0; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">✦ TravelGo</div>
+    <div class="nav-links">
+      <a href="/dashboard" class="btn btn-secondary">Dashboard</a>
+      <a href="/logout" class="btn btn-secondary">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <span class="tag">✦ Travel Smart</span>
+      <h1>Visa Information Checker</h1>
+      <p>Check visa requirements before you travel — instant results for 50+ countries</p>
+    </div>
+
+    <!-- Visa Checker Tool -->
+    <div class="search-box">
+      <h3 style="color:var(--teal); margin-bottom:1.25rem; font-family:var(--font-display);">🔍 Check Visa Requirements</h3>
+      <div class="passport-select">
+        <div class="form-group">
+          <label>Your Passport (From)</label>
+          <select id="fromCountry" onchange="checkVisa()">
+            <option value="">Select your country</option>
+            <option value="IN">🇮🇳 India</option>
+            <option value="US">🇺🇸 United States</option>
+            <option value="GB">🇬🇧 United Kingdom</option>
+            <option value="SG">🇸🇬 Singapore</option>
+            <option value="AU">🇦🇺 Australia</option>
+            <option value="AE">🇦🇪 UAE</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Destination (To)</label>
+          <select id="toCountry" onchange="checkVisa()">
+            <option value="">Select destination</option>
+            <option value="JP">🇯🇵 Japan</option>
+            <option value="FR">🇫🇷 France</option>
+            <option value="TH">🇹🇭 Thailand</option>
+            <option value="AE">🇦🇪 UAE (Dubai)</option>
+            <option value="SG">🇸🇬 Singapore</option>
+            <option value="US">🇺🇸 United States</option>
+            <option value="AU">🇦🇺 Australia</option>
+            <option value="ID">🇮🇩 Bali (Indonesia)</option>
+            <option value="TR">🇹🇷 Turkey</option>
+            <option value="GB">🇬🇧 United Kingdom</option>
+          </select>
+        </div>
+      </div>
+      <div id="visaResult" style="display:none;" class="result-badge"></div>
+    </div>
+
+    <!-- Popular Destinations Visa Info -->
+    <h2 class="section-title" style="margin-bottom:1.5rem;">🌍 Popular Destinations — Indian Passport</h2>
+    <div class="visa-grid">
+      <div class="visa-card">
+        <div class="country-flag">🇹🇭</div>
+        <span class="visa-status status-free">VISA FREE</span>
+        <h3 style="color:#fff; margin-bottom:1rem;">Thailand</h3>
+        <div class="info-row"><span class="info-label">Stay Duration</span><span class="info-val">30 Days</span></div>
+        <div class="info-row"><span class="info-label">Entry Type</span><span class="info-val">Tourist</span></div>
+        <div class="info-row"><span class="info-label">Cost</span><span class="info-val">Free</span></div>
+        <div class="info-row"><span class="info-label">Processing</span><span class="info-val">On Arrival</span></div>
+      </div>
+      <div class="visa-card">
+        <div class="country-flag">🇲🇾</div>
+        <span class="visa-status status-free">VISA FREE</span>
+        <h3 style="color:#fff; margin-bottom:1rem;">Malaysia</h3>
+        <div class="info-row"><span class="info-label">Stay Duration</span><span class="info-val">30 Days</span></div>
+        <div class="info-row"><span class="info-label">Entry Type</span><span class="info-val">Tourist</span></div>
+        <div class="info-row"><span class="info-label">Cost</span><span class="info-val">Free</span></div>
+        <div class="info-row"><span class="info-label">Processing</span><span class="info-val">On Arrival</span></div>
+      </div>
+      <div class="visa-card">
+        <div class="country-flag">🇮🇩</div>
+        <span class="visa-status status-free">VISA FREE</span>
+        <h3 style="color:#fff; margin-bottom:1rem;">Bali, Indonesia</h3>
+        <div class="info-row"><span class="info-label">Stay Duration</span><span class="info-val">30 Days</span></div>
+        <div class="info-row"><span class="info-label">Entry Type</span><span class="info-val">Tourist</span></div>
+        <div class="info-row"><span class="info-label">Cost</span><span class="info-val">Free</span></div>
+        <div class="info-row"><span class="info-label">Processing</span><span class="info-val">On Arrival</span></div>
+      </div>
+      <div class="visa-card">
+        <div class="country-flag">🇦🇪</div>
+        <span class="visa-status status-visa">VISA REQUIRED</span>
+        <h3 style="color:#fff; margin-bottom:1rem;">UAE (Dubai)</h3>
+        <div class="info-row"><span class="info-label">Stay Duration</span><span class="info-val">30/60 Days</span></div>
+        <div class="info-row"><span class="info-label">Entry Type</span><span class="info-val">Tourist Visa</span></div>
+        <div class="info-row"><span class="info-label">Cost</span><span class="info-val">~₹4,500</span></div>
+        <div class="info-row"><span class="info-label">Processing</span><span class="info-val">3–5 Days</span></div>
+      </div>
+      <div class="visa-card">
+        <div class="country-flag">🇯🇵</div>
+        <span class="visa-status status-visa">VISA REQUIRED</span>
+        <h3 style="color:#fff; margin-bottom:1rem;">Japan</h3>
+        <div class="info-row"><span class="info-label">Stay Duration</span><span class="info-val">15–90 Days</span></div>
+        <div class="info-row"><span class="info-label">Entry Type</span><span class="info-val">Sticker Visa</span></div>
+        <div class="info-row"><span class="info-label">Cost</span><span class="info-val">~₹1,200</span></div>
+        <div class="info-row"><span class="info-label">Processing</span><span class="info-val">5–7 Days</span></div>
+      </div>
+      <div class="visa-card">
+        <div class="country-flag">🇹🇷</div>
+        <span class="visa-status status-eta">E-VISA</span>
+        <h3 style="color:#fff; margin-bottom:1rem;">Turkey</h3>
+        <div class="info-row"><span class="info-label">Stay Duration</span><span class="info-val">30 Days</span></div>
+        <div class="info-row"><span class="info-label">Entry Type</span><span class="info-val">e-Visa Online</span></div>
+        <div class="info-row"><span class="info-label">Cost</span><span class="info-val">~$50</span></div>
+        <div class="info-row"><span class="info-label">Processing</span><span class="info-val">Instant</span></div>
+      </div>
+      <div class="visa-card">
+        <div class="country-flag">🇸🇬</div>
+        <span class="visa-status status-visa">VISA REQUIRED</span>
+        <h3 style="color:#fff; margin-bottom:1rem;">Singapore</h3>
+        <div class="info-row"><span class="info-label">Stay Duration</span><span class="info-val">30 Days</span></div>
+        <div class="info-row"><span class="info-label">Entry Type</span><span class="info-val">Tourist Visa</span></div>
+        <div class="info-row"><span class="info-label">Cost</span><span class="info-val">~₹3,500</span></div>
+        <div class="info-row"><span class="info-label">Processing</span><span class="info-val">3–5 Days</span></div>
+      </div>
+      <div class="visa-card">
+        <div class="country-flag">🇫🇷</div>
+        <span class="visa-status status-restricted">SCHENGEN VISA</span>
+        <h3 style="color:#fff; margin-bottom:1rem;">France (Europe)</h3>
+        <div class="info-row"><span class="info-label">Stay Duration</span><span class="info-val">90 Days</span></div>
+        <div class="info-row"><span class="info-label">Entry Type</span><span class="info-val">Schengen</span></div>
+        <div class="info-row"><span class="info-label">Cost</span><span class="info-val">~€80</span></div>
+        <div class="info-row"><span class="info-label">Processing</span><span class="info-val">15–30 Days</span></div>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="info-box" style="margin:2rem 0;">
+      <h3 style="color:var(--teal); margin-bottom:1rem; font-family:var(--font-display);">💡 Visa Application Tips</h3>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:1rem;">
+        <div style="background:rgba(184,255,87,0.05); border:1px solid rgba(184,255,87,0.2); border-radius:10px; padding:1rem;">
+          <div style="font-size:1.5rem; margin-bottom:0.5rem;">📋</div>
+          <h4 style="color:#b8ff57; font-size:0.9rem; margin-bottom:0.4rem;">Apply Early</h4>
+          <p style="color:#8899aa; font-size:0.82rem;">Apply at least 4–6 weeks before travel</p>
+        </div>
+        <div style="background:rgba(0,229,197,0.05); border:1px solid rgba(0,229,197,0.2); border-radius:10px; padding:1rem;">
+          <div style="font-size:1.5rem; margin-bottom:0.5rem;">💰</div>
+          <h4 style="color:#00e5c5; font-size:0.9rem; margin-bottom:0.4rem;">Show Bank Proof</h4>
+          <p style="color:#8899aa; font-size:0.82rem;">Keep 3 months bank statements ready</p>
+        </div>
+        <div style="background:rgba(255,200,87,0.05); border:1px solid rgba(255,200,87,0.2); border-radius:10px; padding:1rem;">
+          <div style="font-size:1.5rem; margin-bottom:0.5rem;">✈️</div>
+          <h4 style="color:#ffc857; font-size:0.9rem; margin-bottom:0.4rem;">Book Refundable Tickets</h4>
+          <p style="color:#8899aa; font-size:0.82rem;">Use refundable flights for visa applications</p>
+        </div>
+        <div style="background:rgba(255,95,109,0.05); border:1px solid rgba(255,95,109,0.2); border-radius:10px; padding:1rem;">
+          <div style="font-size:1.5rem; margin-bottom:0.5rem;">📸</div>
+          <h4 style="color:#ff5f6d; font-size:0.9rem; margin-bottom:0.4rem;">Correct Photos</h4>
+          <p style="color:#8899aa; font-size:0.82rem;">White background, 35x45mm size required</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+    </div>
+  </div>
+
+  <script>
+    const visaData = {
+      'IN-TH': { status: 'VISA FREE', color: '#b8ff57', bg: 'rgba(184,255,87,0.1)', desc: 'Indians can visit Thailand visa-free for 30 days!', icon: '✅' },
+      'IN-ID': { status: 'VISA FREE', color: '#b8ff57', bg: 'rgba(184,255,87,0.1)', desc: 'Indians can visit Bali visa-free for 30 days!', icon: '✅' },
+      'IN-AE': { status: 'VISA REQUIRED', color: '#ffc857', bg: 'rgba(255,200,87,0.1)', desc: 'Apply for UAE tourist visa online. Cost ~₹4,500. Processing 3-5 days.', icon: '📋' },
+      'IN-JP': { status: 'VISA REQUIRED', color: '#ffc857', bg: 'rgba(255,200,87,0.1)', desc: 'Japan sticker visa required. Apply at VFS Global. Cost ~₹1,200.', icon: '📋' },
+      'IN-FR': { status: 'SCHENGEN VISA', color: '#ff5f6d', bg: 'rgba(255,95,109,0.1)', desc: 'Schengen visa required for France/Europe. Apply 30 days in advance. Cost ~€80.', icon: '🔴' },
+      'IN-TR': { status: 'E-VISA', color: '#00e5c5', bg: 'rgba(0,229,197,0.1)', desc: 'Turkey e-Visa available online instantly! Cost ~$50. Very easy process.', icon: '💻' },
+      'IN-SG': { status: 'VISA REQUIRED', color: '#ffc857', bg: 'rgba(255,200,87,0.1)', desc: 'Singapore tourist visa required. Apply online. Cost ~₹3,500.', icon: '📋' },
+      'IN-US': { status: 'B1/B2 VISA', color: '#ff5f6d', bg: 'rgba(255,95,109,0.1)', desc: 'US B1/B2 visa required. Interview mandatory. Processing 2-8 weeks.', icon: '🔴' },
+      'IN-AU': { status: 'ETA REQUIRED', color: '#00e5c5', bg: 'rgba(0,229,197,0.1)', desc: 'Australia ETA (subclass 601) required. Apply online. Cost ~AUD 20.', icon: '💻' },
+    };
+
+    function checkVisa() {
+      const from = document.getElementById('fromCountry').value;
+      const to = document.getElementById('toCountry').value;
+      if (!from || !to) return;
+      const key = from + '-' + to;
+      const result = visaData[key];
+      const div = document.getElementById('visaResult');
+      div.style.display = 'block';
+      if (result) {
+        div.style.background = result.bg;
+        div.style.border = '1px solid ' + result.color + '55';
+        div.innerHTML = `<div style="font-size:2rem; margin-bottom:0.5rem;">${result.icon}</div>
+          <div style="color:${result.color}; font-weight:800; font-size:1.1rem; margin-bottom:0.5rem;">${result.status}</div>
+          <p style="color:#a0b4c0; font-size:0.9rem;">${result.desc}</p>`;
+      } else {
+        div.style.background = 'rgba(255,200,87,0.1)';
+        div.style.border = '1px solid rgba(255,200,87,0.3)';
+        div.innerHTML = `<div style="font-size:2rem; margin-bottom:0.5rem;">ℹ️</div>
+          <div style="color:#ffc857; font-weight:800; font-size:1.1rem; margin-bottom:0.5rem;">CHECK EMBASSY</div>
+          <p style="color:#a0b4c0; font-size:0.9rem;">Please check the official embassy website for latest visa requirements.</p>`;
+      }
+    }
+  </script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

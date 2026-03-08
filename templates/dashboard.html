@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelGo — Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-brand">✦ TravelGo</div>
+    <div class="nav-links">
+      <a href="/profile" class="btn btn-secondary">👤 Profile</a>
+      <a href="/notifications" class="btn btn-secondary">🔔 Alerts</a>
+      <a href="/logout" class="btn btn-secondary">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <span class="tag">✦ Your Command Center</span>
+      <h1>Travel Dashboard</h1>
+      <p>Manage bookings, discover destinations, and unlock exclusive deals</p>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="stat-card"><div class="stat-number">5</div><div class="stat-label">Total Bookings</div></div>
+      <div class="stat-card"><div class="stat-number">12</div><div class="stat-label">Countries Visited</div></div>
+      <div class="stat-card"><div class="stat-number">$2,450</div><div class="stat-label">Total Spent</div></div>
+      <div class="stat-card"><div class="stat-number">⭐ 4.8</div><div class="stat-label">Traveler Rating</div></div>
+    </div>
+
+    <div class="divider"></div>
+    <p class="section-title" style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:1rem;">Core Features</p>
+    <div class="features">
+      <div class="feature-card"><span class="feature-icon">🔍</span><h3>Search & Book</h3><p>Find and book your next adventure</p><a href="/search" class="btn btn-primary" style="width:100%;margin-top:1.25rem;text-align:center;">Explore Now</a></div>
+      <div class="feature-card"><span class="feature-icon">📋</span><h3>My Bookings</h3><p>View and manage all bookings</p><a href="/bookings" class="btn btn-primary" style="width:100%;margin-top:1.25rem;text-align:center;">View Bookings</a></div>
+      <div class="feature-card"><span class="feature-icon">🎁</span><h3>Special Offers</h3><p>Exclusive deals and discounts</p><a href="/offers" class="btn btn-lime" style="width:100%;margin-top:1.25rem;text-align:center;">View Offers</a></div>
+      <div class="feature-card"><span class="feature-icon">📱</span><h3>Travel Tips</h3><p>Expert advice from seasoned travelers</p><a href="/tips" class="btn btn-secondary" style="width:100%;margin-top:1.25rem;text-align:center;">Learn More</a></div>
+    </div>
+
+    <div class="divider"></div>
+    <p class="section-title" style="font-size:0.78rem;color:var(--teal);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:1rem;">✦ AI & Smart Features</p>
+    <div class="features">
+      <div class="feature-card" style="border-color:rgba(0,229,197,0.25);"><span class="feature-icon">🤖</span><h3>AI Chatbot</h3><p>Personalized travel recommendations</p><a href="/chatbot" class="btn btn-primary" style="width:100%;margin-top:1.25rem;text-align:center;">Chat Now</a></div>
+      <div class="feature-card" style="border-color:rgba(184,255,87,0.25);"><span class="feature-icon">🗺️</span><h3>Interactive Map</h3><p>Explore destinations on world map</p><a href="/map" class="btn btn-lime" style="width:100%;margin-top:1.25rem;text-align:center;">Open Map</a></div>
+      <div class="feature-card" style="border-color:rgba(255,200,87,0.25);"><span class="feature-icon">💬</span><h3>Reviews</h3><p>Read & write destination reviews</p><a href="/reviews" class="btn btn-secondary" style="width:100%;margin-top:1.25rem;text-align:center;border-color:rgba(255,200,87,0.4);color:var(--gold);">View Reviews</a></div>
+      <div class="feature-card" style="border-color:rgba(255,95,109,0.25);"><span class="feature-icon">📊</span><h3>Analytics</h3><p>Travel charts and spending insights</p><a href="/analytics" class="btn btn-secondary" style="width:100%;margin-top:1.25rem;text-align:center;border-color:rgba(255,95,109,0.4);color:var(--coral);">View Analytics</a></div>
+    </div>
+
+    <div class="divider"></div>
+    <p class="section-title" style="font-size:0.78rem;color:var(--lime);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:1rem;">✦ New Features</p>
+    <div class="features">
+      <div class="feature-card" style="border-color:rgba(0,229,197,0.2);"><span class="feature-icon">🌤️</span><h3>Weather Checker</h3><p>Live weather at any destination</p><a href="/weather" class="btn btn-primary" style="width:100%;margin-top:1.25rem;text-align:center;">Check Weather</a></div>
+      <div class="feature-card" style="border-color:rgba(184,255,87,0.2);"><span class="feature-icon">💱</span><h3>Currency Converter</h3><p>Convert currencies instantly</p><a href="/currency" class="btn btn-lime" style="width:100%;margin-top:1.25rem;text-align:center;">Convert Now</a></div>
+      <div class="feature-card" style="border-color:rgba(255,200,87,0.2);"><span class="feature-icon">📅</span><h3>Trip Planner</h3><p>Build day-by-day itineraries</p><a href="/planner" class="btn btn-secondary" style="width:100%;margin-top:1.25rem;text-align:center;border-color:rgba(255,200,87,0.4);color:var(--gold);">Plan Trip</a></div>
+      <div class="feature-card" style="border-color:rgba(123,143,247,0.2);"><span class="feature-icon">🎯</span><h3>Travel Quiz</h3><p>Test your world geography knowledge</p><a href="/quiz" class="btn btn-secondary" style="width:100%;margin-top:1.25rem;text-align:center;border-color:rgba(123,143,247,0.4);color:#7b8ff7;">Play Quiz</a></div>
+      <div class="feature-card" style="border-color:rgba(255,95,109,0.2);"><span class="feature-icon">📸</span><h3>Photo Gallery</h3><p>Explore stunning destination photos</p><a href="/gallery" class="btn btn-secondary" style="width:100%;margin-top:1.25rem;text-align:center;border-color:rgba(255,95,109,0.4);color:var(--coral);">View Gallery</a></div>
+    </div>
+
+    <div class="divider"></div>
+    <p class="section-title" style="font-size:0.78rem;color:#ffc857;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:1rem;">✦ Premium Features</p>
+    <div class="features">
+      <div class="feature-card" style="border-color:rgba(0,229,197,0.25);"><span class="feature-icon">🌍</span><h3>Visa Checker</h3><p>Check visa requirements instantly</p><a href="/visa" class="btn btn-primary" style="width:100%;margin-top:1.25rem;text-align:center;">Check Visa</a></div>
+      <div class="feature-card" style="border-color:rgba(184,255,87,0.25);"><span class="feature-icon">📊</span><h3>Price Tracker</h3><p>Track flight & hotel price drops</p><a href="/pricetracker" class="btn btn-lime" style="width:100%;margin-top:1.25rem;text-align:center;">Track Prices</a></div>
+      <div class="feature-card" style="border-color:rgba(255,200,87,0.25);"><span class="feature-icon">🏆</span><h3>Rewards & Referrals</h3><p>Earn points, redeem free trips</p><a href="/loyalty" class="btn btn-secondary" style="width:100%;margin-top:1.25rem;text-align:center;border-color:rgba(255,200,87,0.4);color:var(--gold);">My Rewards</a></div>
+      <div class="feature-card" style="border-color:rgba(255,95,109,0.25);"><span class="feature-icon">🎨</span><h3>Theme Switcher</h3><p>Customize your TravelGo look</p><button onclick="openTheme()" class="btn btn-secondary" style="width:100%;margin-top:1.25rem;text-align:center;border-color:rgba(255,95,109,0.4);color:var(--coral);">Change Theme</button></div>
+    </div>
+
+    <div style="height:80px;"></div>
+  </div>
+
+  <!-- Theme Switcher Modal -->
+  <div id="themeModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:2000; align-items:center; justify-content:center;">
+    <div style="background:#0d1f2d; border:1px solid rgba(0,229,197,0.3); border-radius:20px; padding:2rem; max-width:420px; width:90%; position:relative;">
+      <button onclick="closeTheme()" style="position:absolute; top:1rem; right:1rem; background:none; border:none; color:#00e5c5; font-size:1.5rem; cursor:pointer;">✕</button>
+      <h2 style="color:#00e5c5; font-family:'Syne',sans-serif; margin-bottom:1.5rem; text-align:center;">🎨 Choose Your Theme</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+        <div onclick="setTheme('dark')" style="background:#030b12; border:2px solid rgba(0,229,197,0.5); border-radius:12px; padding:1.25rem; text-align:center; cursor:pointer; transition:all 0.2s;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">🌌</div>
+          <div style="color:#00e5c5; font-weight:700; font-size:0.9rem;">Deep Space</div>
+          <div style="color:#8899aa; font-size:0.75rem;">Dark theme (Default)</div>
+        </div>
+        <div onclick="setTheme('ocean')" style="background:linear-gradient(135deg,#0a1628,#0d2545); border:2px solid rgba(59,130,246,0.4); border-radius:12px; padding:1.25rem; text-align:center; cursor:pointer; transition:all 0.2s;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">🌊</div>
+          <div style="color:#60a5fa; font-weight:700; font-size:0.9rem;">Ocean Blue</div>
+          <div style="color:#8899aa; font-size:0.75rem;">Deep ocean vibes</div>
+        </div>
+        <div onclick="setTheme('sunset')" style="background:linear-gradient(135deg,#1a0a0a,#2d1010); border:2px solid rgba(251,113,133,0.4); border-radius:12px; padding:1.25rem; text-align:center; cursor:pointer; transition:all 0.2s;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">🌅</div>
+          <div style="color:#fb7185; font-weight:700; font-size:0.9rem;">Sunset Red</div>
+          <div style="color:#8899aa; font-size:0.75rem;">Warm & fiery</div>
+        </div>
+        <div onclick="setTheme('forest')" style="background:linear-gradient(135deg,#0a180a,#0d2510); border:2px solid rgba(74,222,128,0.4); border-radius:12px; padding:1.25rem; text-align:center; cursor:pointer; transition:all 0.2s;">
+          <div style="font-size:2rem; margin-bottom:0.5rem;">🌿</div>
+          <div style="color:#4ade80; font-weight:700; font-size:0.9rem;">Forest Green</div>
+          <div style="color:#8899aa; font-size:0.75rem;">Natural & calm</div>
+        </div>
+      </div>
+      <div id="themeMsg" style="display:none; margin-top:1rem; color:#b8ff57; text-align:center; font-size:0.9rem;"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav style="position:fixed; bottom:0; left:0; right:0; background:rgba(3,11,18,0.95); backdrop-filter:blur(20px); border-top:1px solid rgba(0,229,197,0.15); display:flex; justify-content:space-around; padding:0.6rem 0; z-index:1000;">
+    <a href="/dashboard" style="display:flex; flex-direction:column; align-items:center; color:#00e5c5; text-decoration:none; font-size:0.65rem; gap:0.2rem;">
+      <span style="font-size:1.3rem;">🏠</span>Home
+    </a>
+    <a href="/search" style="display:flex; flex-direction:column; align-items:center; color:#8899aa; text-decoration:none; font-size:0.65rem; gap:0.2rem;">
+      <span style="font-size:1.3rem;">🔍</span>Search
+    </a>
+    <a href="/bookings" style="display:flex; flex-direction:column; align-items:center; color:#8899aa; text-decoration:none; font-size:0.65rem; gap:0.2rem;">
+      <span style="font-size:1.3rem;">📋</span>Bookings
+    </a>
+    <a href="/loyalty" style="display:flex; flex-direction:column; align-items:center; color:#8899aa; text-decoration:none; font-size:0.65rem; gap:0.2rem;">
+      <span style="font-size:1.3rem;">🏆</span>Rewards
+    </a>
+    <a href="/profile" style="display:flex; flex-direction:column; align-items:center; color:#8899aa; text-decoration:none; font-size:0.65rem; gap:0.2rem;">
+      <span style="font-size:1.3rem;">👤</span>Profile
+    </a>
+  </nav>
+
+  <script>
+    function openTheme() { document.getElementById('themeModal').style.display = 'flex'; }
+    function closeTheme() { document.getElementById('themeModal').style.display = 'none'; }
+    function setTheme(theme) {
+      const themes = {
+        dark: { bg: '#030b12', primary: '#00e5c5', name: 'Deep Space 🌌' },
+        ocean: { bg: '#0a1628', primary: '#60a5fa', name: 'Ocean Blue 🌊' },
+        sunset: { bg: '#1a0a0a', primary: '#fb7185', name: 'Sunset Red 🌅' },
+        forest: { bg: '#0a180a', primary: '#4ade80', name: 'Forest Green 🌿' }
+      };
+      const t = themes[theme];
+      document.documentElement.style.setProperty('--bg-base', t.bg);
+      document.documentElement.style.setProperty('--teal', t.primary);
+      document.body.style.background = t.bg;
+      localStorage.setItem('travelgo-theme', JSON.stringify(t));
+      const msg = document.getElementById('themeMsg');
+      msg.style.display = 'block';
+      msg.innerHTML = '✅ Theme changed to ' + t.name;
+      setTimeout(closeTheme, 1500);
+    }
+  </script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
